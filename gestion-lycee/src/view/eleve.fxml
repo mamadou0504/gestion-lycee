@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.EleveController">
+
+    <top>
+        <VBox spacing="10" style="-fx-padding:10;">
+
+            <Label text="Gestion des Élèves"
+                   style="-fx-font-size:20px;" />
+
+            <HBox spacing="10">
+                <Label text="Rechercher :" />
+                <TextField fx:id="rechercheField"
+                           promptText="Nom ou prénom..."
+                           prefWidth="250"/>
+            </HBox>
+
+        </VBox>
+    </top>
+
+    <center>
+
+        <!-- Sans onMouseClicked -->
+        <TableView fx:id="tableEleves">
+
+            <columns>
+
+                <TableColumn fx:id="colId" text="ID" prefWidth="80"/>
+                <TableColumn fx:id="colNom" text="Nom" prefWidth="150"/>
+                <TableColumn fx:id="colPrenom" text="Prénom" prefWidth="150"/>
+                <TableColumn fx:id="colClasse" text="Classe" prefWidth="150"/>
+                <TableColumn fx:id="colTelephone" text="Téléphone" prefWidth="150"/>
+                <TableColumn fx:id="colProfesseur" text="Professeur" prefWidth="150"/>
+
+            </columns>
+
+        </TableView>
+
+    </center>
+
+    <bottom>
+
+        <VBox spacing="10" style=" -fx-padding:40;
+    -fx-background-image: url('/resources/images/imglycee.jpg');
+    -fx-background-size: cover;
+    -fx-background-position: center;">
+
+            <HBox spacing="10">
+
+                <Label text="Nom :" />
+                <TextField fx:id="nomField" prefWidth="150"/>
+
+                <Label text="Prénom :" />
+                <TextField fx:id="prenomField" prefWidth="150"/>
+
+                <Label text="Téléphone :" />
+                <TextField fx:id="telephoneField" prefWidth="150"/>
+
+                <Label text="Classe :" />
+                <ComboBox fx:id="classeComboBox" prefWidth="150"/>
+                
+                <Label text="Professeur :" />
+				<ComboBox fx:id="professeurComboBox" prefWidth="150"/>
+
+            </HBox>
+
+            <HBox spacing="10">
+
+                <Button text="Ajouter" onAction="#ajouterEleve"/>
+                <Button text="Modifier" onAction="#modifierEleve"/>
+                <Button text="Supprimer" onAction="#supprimerEleve"/>
+
+            </HBox>
+
+        </VBox>
+
+    </bottom>
+
+</BorderPane>

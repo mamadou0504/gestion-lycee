@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+         fx:controller="controller.MatieresController">
+
+<top>
+
+    <VBox spacing="10" style="-fx-padding:10;">
+
+        <Label text="Gestion des Matières"
+               style="-fx-font-size:20px;" />
+
+        <HBox spacing="10">
+
+            <Label text="Rechercher :" />
+
+            <TextField fx:id="rechercheField"
+                       promptText="Nom de la matière..."
+                       onKeyReleased="#rechercherMatiere"
+                       prefWidth="250"/>
+
+        </HBox>
+
+    </VBox>
+
+</top>
+
+<center>
+
+    <TableView fx:id="tableMatieres" onMouseClicked="#selectionMatiere">
+
+        <columns>
+
+            <TableColumn fx:id="colId"
+                         text="ID"
+                         prefWidth="80"/>
+
+            <TableColumn fx:id="colNom"
+                         text="Nom"
+                         prefWidth="200"/>
+
+            <TableColumn fx:id="colCoefficient"
+                         text="Coefficient"
+                         prefWidth="120"/>
+
+        </columns>
+
+    </TableView>
+
+</center>
+
+<bottom>
+
+    <VBox spacing="10" style="-fx-padding:10;">
+
+        <HBox spacing="10">
+
+            <Label text="Nom :" />
+            <TextField fx:id="nomField" prefWidth="200"/>
+
+            <Label text="Coefficient :" />
+            <TextField fx:id="coefficientField" prefWidth="100"/>
+
+        </HBox>
+
+        <HBox spacing="10">
+
+            <Button text="Ajouter"
+                    onAction="#ajouterMatiere"/>
+
+            <Button text="Modifier"
+                    onAction="#modifierMatiere"/>
+
+            <Button text="Supprimer"
+                    onAction="#supprimerMatiere"/>
+
+        </HBox>
+
+    </VBox>
+
+</bottom>
+
+</BorderPane>

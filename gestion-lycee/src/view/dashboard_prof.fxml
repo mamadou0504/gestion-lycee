@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.Button?>
+
+<AnchorPane fx:id="mainPane"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.ProfesseurDashboardController">
+
+    <children>
+
+        <!-- MENU -->
+        <AnchorPane prefWidth="200" style="-fx-background-color:#2c3e50;">
+            
+            <children>
+
+                <Button text="Gérer Notes"
+                        layoutX="20" layoutY="50"
+                        onAction="#gererNotes"
+                        prefWidth="160"/>
+
+                <Button text="Mes Élèves"
+                        layoutX="20" layoutY="100"
+                        onAction="#voirMesEleves"
+                        prefWidth="160"/>
+
+                <Button text="Mon Profil"
+                        layoutX="20" layoutY="150"
+                        onAction="#voirInfos"
+                        prefWidth="160"/>
+
+                <Button text="Déconnexion"
+                        layoutX="20" layoutY="200"
+                        onAction="#logout"
+                        prefWidth="160"/>
+
+            </children>
+        </AnchorPane>
+
+    </children>
+</AnchorPane>

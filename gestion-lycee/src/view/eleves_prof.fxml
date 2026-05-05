@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.ElevesProfController"
+      spacing="10"
+      style="-fx-padding:20;">
+
+    <Label text="Mes élèves"
+           style="-fx-font-size:18px;" />
+
+    <TableView fx:id="tableEleves">
+
+        <columns>
+            <TableColumn fx:id="colNom" text="Nom" prefWidth="150"/>
+            <TableColumn fx:id="colPrenom" text="Prénom" prefWidth="150"/>
+            <TableColumn fx:id="colClasse" text="Classe" prefWidth="150"/>
+        </columns>
+
+    </TableView>
+
+    <Button text="Retour"
+            onAction="#retourDashboard"/>
+
+</VBox>

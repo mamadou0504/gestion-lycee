@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.NoteController"
+            prefWidth="900"
+            prefHeight="600">
+
+    <!-- ===================== bon-->
+    <!-- TITRE -->
+    <!-- ===================== -->
+    <top>
+        <VBox alignment="CENTER" spacing="10" style="-fx-padding:20;">
+            <Label text="Gestion des Notes"
+                   style="-fx-font-size:24px; -fx-font-weight:bold;" />
+
+            <TextField fx:id="rechercheField"
+                       promptText="Rechercher par élève..."
+                       onKeyReleased="#rechercherNote"
+                       prefWidth="300"/>
+        </VBox>
+    </top>
+
+    <!-- ===================== -->
+    <!-- TABLE -->
+    <!-- ===================== -->
+    <center>
+        <TableView fx:id="tableNotes" prefHeight="350">
+
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colEleve" text="Élève" prefWidth="140"/>
+                <TableColumn fx:id="colClasse" text="Classe" prefWidth="120"/>
+                <TableColumn fx:id="colMatiere" text="Matière" prefWidth="120"/>
+                <TableColumn fx:id="colProfesseur" text="Professeur" prefWidth="140"/>
+                <TableColumn fx:id="colNote" text="Note" prefWidth="80"/>
+                <TableColumn fx:id="colType" text="Type" prefWidth="100"/>
+                <TableColumn fx:id="colSemestre" text="Semestre" prefWidth="100"/>
+                <TableColumn fx:id="colDate" text="Date" prefWidth="120"/>
+            </columns>
+
+        </TableView>
+    </center>
+
+    <!-- ===================== -->
+    <!-- FORMULAIRE -->
+    <!-- ===================== -->
+    <bottom>
+        <VBox spacing="15" style="-fx-padding:20;">
+
+            <GridPane hgap="10" vgap="10">
+
+                <!-- Ligne 1 -->
+                <Label text="Classe :" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="classeComboBox" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                <Label text="Note :" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                <TextField fx:id="noteField" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+
+                <!-- Ligne 2 -->
+                <Label text="Élève :" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="eleveComboBox" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                <Label text="Date :" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                <DatePicker fx:id="datePicker" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+
+                <!-- Ligne 3 -->
+                <Label text="Matière :" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="matiereComboBox" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                <Label text="Type :" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                <ComboBox fx:id="typeComboBox" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+
+                <!-- Ligne 4 -->
+                <Label text="Professeur :" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                <ComboBox fx:id="professeurComboBox" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                <Label text="Semestre :" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                <ComboBox fx:id="semestreComboBox" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+
+            </GridPane>
+
+            <!-- MOYENNE -->
+            <Label fx:id="moyenneLabel"
+                   text="Moyenne : 0"
+                   style="-fx-font-size:16px; -fx-font-weight:bold;"
+                   alignment="CENTER"/>
+
+            <!-- BOUTONS -->
+            <HBox spacing="15" alignment="CENTER">
+                <Button text="Ajouter" prefWidth="120" onAction="#ajouterNote"/>
+                <Button text="Modifier" prefWidth="120" onAction="#modifierNote"/>
+                <Button text="Supprimer" prefWidth="120" onAction="#supprimerNote"/>
+            </HBox>
+
+        </VBox>
+    </bottom>
+
+</BorderPane>

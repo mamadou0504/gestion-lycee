@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.LoginController"
+      alignment="CENTER"
+      spacing="20"
+      styleClass="root">
+
+    <VBox spacing="15" styleClass="login-card" fx:id="card">
+
+        <Label text="Connexion" styleClass="title"/>
+
+        <!-- Username avec icône -->
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="input-box">
+            <Label text="👤"/>
+            <TextField fx:id="usernameField"
+                       promptText="Username"
+                       styleClass="input"/>
+        </HBox>
+
+        <!-- Password avec icône -->
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="input-box">
+            <Label text="🔒"/>
+            <PasswordField fx:id="passwordField"
+                           promptText="Mot de passe"
+                           styleClass="input"/>
+        </HBox>
+
+        <Button fx:id="loginButton"
+                text="Se connecter"
+                onAction="#handleLogin"
+                styleClass="login-btn"/>
+
+        <Label fx:id="errorLabel"
+               text=""
+               styleClass="error-label"
+               visible="false"/>
+
+    </VBox>
+
+</VBox>

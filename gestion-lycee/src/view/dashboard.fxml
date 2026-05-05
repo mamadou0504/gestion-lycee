@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.DashboardController"
+            styleClass="root">
+
+    <!-- SIDEBAR bon-->
+    <left>
+        <VBox spacing="15" styleClass="sidebar">
+
+            <Label text="🎓 Lycée" styleClass="logo"/>
+
+            <Button text="👨‍🎓 Élèves" styleClass="menu-btn" onAction="#ouvrirGestionEleves"/>
+            <Button text="👨‍🏫 Professeurs" styleClass="menu-btn" onAction="#ouvrirGestionProfesseurs"/>
+            <Button text="👤 Utilisateurs" styleClass="menu-btn" onAction="#ouvrirGestionUtilisateurs"/>
+            <Button text="📚 Matières" styleClass="menu-btn" onAction="#ouvrirGestionMatieres"/>
+            <Button text="🏫 Classes" styleClass="menu-btn" onAction="#ouvrirGestionClasses"/>
+            <Button text="📝 Notes" styleClass="menu-btn" onAction="#ouvrirGestionNotes"/>
+            <Button text="📅 Absences" styleClass="menu-btn" onAction="#ouvrirGestionAbsences"/>
+            <Button text="💰 Paiements" styleClass="menu-btn" onAction="#ouvrirGestionPaiements"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="🚪 Quitter" styleClass="logout-btn" onAction="#quitterApplication"/>
+
+        </VBox>
+    </left>
+
+    <!-- CENTER -->
+    <center>
+        <HBox fx:id="content" styleClass="content">
+
+            <!-- GAUCHE -->
+            <VBox HBox.hgrow="ALWAYS"
+                  alignment="CENTER"
+                  spacing="20"
+                  styleClass="welcome-box">
+
+                <Label text="Bienvenue 👋" styleClass="welcome-title"/>
+                <Label text="Système de gestion du lycée" styleClass="welcome-text"/>
+                <Label text="Utilisez le menu à gauche pour naviguer" styleClass="welcome-sub"/>
+
+            </VBox>
+
+            <!-- DROITE IMAGE -->
+            <StackPane HBox.hgrow="ALWAYS">
+
+                <ImageView fx:id="imageView"
+                           preserveRatio="false">
+
+                    <image>
+                        <Image url="/resources/images/imglycee.jpg"/>
+                    </image>
+
+                </ImageView>
+
+            </StackPane>
+
+        </HBox>
+    </center>
+
+</BorderPane>

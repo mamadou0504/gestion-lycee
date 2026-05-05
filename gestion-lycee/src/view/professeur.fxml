@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="controller.ProfesseurController">
+
+<!-- Haut de la page -->
+<top>
+
+    <VBox spacing="10" style="-fx-padding:10;">
+
+        <!-- Titre -->
+        <Label text="Gestion des Professeurs"
+               style="-fx-font-size:20px;" />
+
+        <!-- Barre de recherche -->
+        <HBox spacing="10">
+
+            <Label text="Rechercher :" />
+
+            <TextField fx:id="rechercheField"
+                       promptText="Nom ou prénom..."
+                       onKeyReleased="#rechercherProfesseur"
+                       prefWidth="250"/>
+
+        </HBox>
+
+    </VBox>
+
+</top>
+
+<!-- Table -->
+<center>
+
+    <!-- ✅ SUPPRESSION de onMouseClicked -->
+    <TableView fx:id="tableProfesseurs">
+
+        <columns>
+
+            <TableColumn fx:id="colId"
+                         text="ID"
+                         prefWidth="60"/>
+
+            <TableColumn fx:id="colNom"
+                         text="Nom"
+                         prefWidth="120"/>
+
+            <TableColumn fx:id="colPrenom"
+                         text="Prénom"
+                         prefWidth="120"/>
+
+            <TableColumn fx:id="colSpecialite"
+                         text="Spécialité"
+                         prefWidth="140"/>
+
+            <TableColumn fx:id="colTelephone"
+                         text="Téléphone"
+                         prefWidth="130"/>
+
+            <TableColumn fx:id="colEmail"
+                         text="Email"
+                         prefWidth="200"/>
+
+            <TableColumn fx:id="colMatiere"
+                         text="Matière"
+                         prefWidth="140"/>
+
+        </columns>
+
+    </TableView>
+
+</center>
+
+<!-- Formulaire -->
+<bottom>
+
+    <VBox spacing="10" style="-fx-padding:10;">
+
+        <HBox spacing="10">
+
+            <Label text="Nom :" />
+            <TextField fx:id="nomField" prefWidth="120"/>
+
+            <Label text="Prénom :" />
+            <TextField fx:id="prenomField" prefWidth="120"/>
+
+            <Label text="Spécialité :" />
+            <TextField fx:id="specialiteField" prefWidth="120"/>
+
+        </HBox>
+
+        <HBox spacing="10">
+
+            <Label text="Téléphone :" />
+            <TextField fx:id="telephoneField" prefWidth="140"/>
+
+            <Label text="Email :" />
+            <TextField fx:id="emailField" prefWidth="200"/>
+
+            <Label text="Matière :" />
+            <ComboBox fx:id="matiereComboBox" prefWidth="150"/>
+
+        </HBox>
+
+        <HBox spacing="10">
+
+            <Button text="Ajouter"
+                    onAction="#ajouterProfesseur"/>
+
+            <Button text="Modifier"
+                    onAction="#modifierProfesseur"/>
+
+            <Button text="Supprimer"
+                    onAction="#supprimerProfesseur"/>
+
+        </HBox>
+
+    </VBox>
+
+</bottom>
+
+</BorderPane>

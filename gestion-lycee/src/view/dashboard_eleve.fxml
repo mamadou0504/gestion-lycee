@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.control.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="controller.EleveDashboardController"
+      alignment="CENTER"
+      spacing="20"
+      style="-fx-padding:30;">
+
+    <Label text="Dashboard Élève"
+           style="-fx-font-size:22px; -fx-font-weight:bold;" />
+
+    <Label fx:id="nomLabel"
+           text="Nom Élève"
+           style="-fx-font-size:16px;" />
+
+    <Button text="Voir mes notes"
+            onAction="#voirNotes"/>
+
+    <Button text="Voir mes absences"
+            onAction="#voirAbsences"/>
+
+    <Button text="Voir mes paiements"/>
+
+    <Button text="Déconnexion"
+            onAction="#logout"/>
+
+</VBox>
